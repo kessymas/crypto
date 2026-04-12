@@ -9,63 +9,65 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="crypto-card">
-    <div class="card-header">
-        <div class="title-badge">
-            <h1><i class="bi bi-shield-lock-fill"></i> CryptoSuite</h1>
-            <span class="badge"><i class="bi bi-key-fill"></i> chiffrement pro</span>
+    <div class="crypto-card">
+        <div class="card-header">
+            <div class="title-badge">
+                <h1><i class="bi bi-shield-lock-fill"></i> CryptoSuite</h1>
+                <span class="badge"><i class="bi bi-key-fill"></i> Chiffrement pro</span>
+            </div>
+            <div class="sub"><i class="bi bi-cpu"></i> Chiffrement classique moderne · Interface intuitive et sécurisée</div>
         </div>
-        <div class="sub"><i class="bi bi-cpu"></i> Chiffrement classique moderne · Interface intuitive et sécurisée</div>
-    </div>
-
-    <div class="card-body">
-        <div class="input-group">
-            <label><i class="bi bi-pencil-square"></i> Message (texte clair)</label>
-            <textarea id="message" placeholder="Entrez votre message confidentiel..."></textarea>
-        </div>
-
-        <div class="row-2col">
+        <div class="card-body">
             <div class="input-group">
-                <label><i class="bi bi-gear-wide-connected"></i> Algorithme</label>
-                <select id="algo">
-                    <option value="cesar"><i class="bi bi-arrow-repeat"></i> César (décalage)</option>
-                    <option value="vigenere"><i class="bi bi-grid-3x3-gap-fill"></i> Vigenère (clé alphabétique)</option>
-                    <option value="autokey"><i class="bi bi-arrow-repeat"></i> Autokey (Vigenère amélioré)</option>
-                    <option value="playfair"><i class="bi bi-border-all"></i> Playfair (digrammes)</option>
-                </select>
-                <div class="algo-hint" id="algoHint">
-                    <i class="bi bi-info-circle-fill"></i> César : décalage numérique (ex: 3, 5, 12)
+                <label><i class="bi bi-pencil-square"></i> Message (texte clair / chiffré)</label>
+                <textarea id="message" placeholder="Entrez votre message confidentiel..."></textarea>
+            </div>
+            <div class="row-2col">
+                <div class="input-group">
+                    <label><i class="bi bi-gear-wide-connected"></i> Algorithme</label>
+                    <select id="algo">
+                        <option value="cesar">César (décalage)</option>
+                        <option value="vigenere">Vigenère (clé alphabétique)</option>
+                        <option value="autokey">Autokey (Vigenère améliorée)</option>
+                        <option value="playfair">Playfair (digrammes)</option>
+                    </select>
+                    <div class="algo-hint" id="algoHint">
+                        <i class="bi bi-info-circle-fill"></i> César : décalage numérique (ex: 3, 5, 12)
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label><i class="bi bi-key"></i> Clé de chiffrement</label>
+                    <input type="text" id="key" placeholder="Clé (ex: 3, CLE, AUTOKEY)">
                 </div>
             </div>
-            <div class="input-group">
-                <label><i class="bi bi-key"></i> Clé de chiffrement</label>
-                <input type="text" id="key" placeholder="Clé (ex: 3, CLE, AUTOKEY)">
-            </div>
-        </div>
-
-        <button onclick="encrypt()">
-            <i class="bi bi-lock-fill"></i>
-            <span>Chiffrer le message</span>
-            <i class="bi bi-arrow-right-short"></i>
-        </button>
-
-        <div class="result-section">
-            <div class="result-header">
-                <h3><i class="bi bi-file-text-fill"></i> Texte chiffré</h3>
-                <button class="copy-btn" onclick="copyToClipboard()">
-                    <i class="bi bi-clipboard"></i> Copier
+            <div class="button-group">
+                <button class="btn-encrypt" onclick="encrypt()">
+                    <i class="bi bi-lock-fill"></i>
+                    <span>Chiffrer</span>
+                    <i class="bi bi-arrow-right-short"></i>
+                </button>
+                <button class="btn-decrypt" onclick="decrypt()">
+                    <i class="bi bi-unlock-fill"></i>
+                    <span>Déchiffrer</span>
+                    <i class="bi bi-arrow-left-short"></i>
                 </button>
             </div>
-            <textarea id="result" rows="4" readonly placeholder="Le résultat apparaîtra ici..."></textarea>
+            <div class="result-section">
+                <div class="result-header">
+                    <h3><i class="bi bi-file-text-fill"></i> Résultat</h3>
+                    <button class="copy-btn" onclick="copyToClipboard()">
+                        <i class="bi bi-clipboard"></i> Copier
+                    </button>
+                </div>
+                <textarea id="result" rows="4" readonly placeholder="Le résultat apparaîtra ici..."></textarea>
+            </div>
         </div>
+        <footer>
+            <i class="bi bi-shield-check"></i> Algorithmes classiques | César · Vigenère · Autokey · Playfair (format majuscules, sans J) 
+            <i class="bi bi-asterisk"></i>
+        </footer>
     </div>
-    <footer>
-        <i class="bi bi-shield-check"></i> Algorithmes classiques | César · Vigenère · Autokey · Playfair (format majuscules, sans J)
-        <i class="bi bi-asterisk"></i>
-    </footer>
-</div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
